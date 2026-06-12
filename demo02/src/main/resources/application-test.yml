@@ -1,0 +1,8 @@
+# demo02 - test profile.
+# Separate test database file so test runs don't disturb dev data.
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:tutorial-test.db}?busy_timeout=5000
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:3}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}

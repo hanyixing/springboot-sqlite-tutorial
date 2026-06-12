@@ -1,0 +1,20 @@
+# demo03 - dev profile (default).
+# Preserves the original tutorial intent (seed data via data.sql) but with the
+# Spring Boot 2.6 mechanism: spring.sql.init.* + defer-datasource-initialization,
+# so data.sql runs AFTER Hibernate has created the schema (the old
+# spring.datasource.initialization-mode/data keys were removed in Boot 2.5).
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:tutorial03.db}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+  sql:
+    init:
+      mode: always
+      data-locations: classpath:data.sql
+  jpa:
+    show-sql: true
+    defer-datasource-initialization: true
+    hibernate:
+      ddl-auto: update

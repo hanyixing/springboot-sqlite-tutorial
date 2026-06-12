@@ -1,0 +1,19 @@
+# demo03 - prod profile.
+# Writable file database with WAL + tuned pool; path parameterised.
+# Schema is assumed to be managed by migrations: Hibernate neither creates nor
+# seeds (ddl-auto=none, sql.init=never).
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:./data/demo03.db}?journal_mode=WAL&synchronous=NORMAL&busy_timeout=5000&foreign_keys=on
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-init-sql: PRAGMA busy_timeout=5000;
+  sql:
+    init:
+      mode: never
+  jpa:
+    show-sql: false
+    defer-datasource-initialization: false
+    hibernate:
+      ddl-auto: none

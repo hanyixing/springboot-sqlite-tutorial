@@ -1,0 +1,12 @@
+# demo04 - test profile.
+# Fresh schema each run (create-drop) against an isolated test database.
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:tutorial04-test.db}?busy_timeout=5000
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:3}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: create-drop

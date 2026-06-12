@@ -1,4 +1,16 @@
+# demo01 base configuration (shared by all profiles).
+# Active profile is selected via SPRING_PROFILES_ACTIVE (defaults to dev),
+# so existing tests keep running against the dev profile.
 spring:
+  application:
+    name: demo01
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   datasource:
-    url: jdbc:sqlite::resource:tutorial.db
     driver-class-name: org.sqlite.JDBC
+    # SQLite uses HikariCP (provided transitively by mybatis-plus -> spring-boot-starter-jdbc).
+    hikari:
+      pool-name: demo01-sqlite-pool
+      connection-timeout: ${DB_CONN_TIMEOUT:30000}
+      idle-timeout: 600000
+      max-lifetime: 1800000

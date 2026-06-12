@@ -1,0 +1,8 @@
+# demo02 - dev profile (default).
+# Preserves the original tutorial behaviour: file database in the working directory.
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:tutorial.db}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}

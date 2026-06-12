@@ -1,0 +1,14 @@
+# demo04 - prod profile.
+# Writable file database with WAL + tuned pool; path parameterised.
+# Schema assumed migration-managed (ddl-auto=none).
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:./data/demo04.db}?journal_mode=WAL&synchronous=NORMAL&busy_timeout=5000&foreign_keys=on
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-init-sql: PRAGMA busy_timeout=5000;
+  jpa:
+    show-sql: false
+    hibernate:
+      ddl-auto: none

@@ -1,0 +1,14 @@
+# demo01 - prod profile.
+# External, writable file database tuned for concurrency:
+#   journal_mode=WAL        -> readers don't block the writer
+#   synchronous=NORMAL      -> safe + faster under WAL
+#   busy_timeout=5000       -> wait instead of failing on SQLITE_BUSY
+#   foreign_keys=on         -> enforce referential integrity
+# The database location is parameterised; never hardcode environment-specific paths.
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:./data/demo01.db}?journal_mode=WAL&synchronous=NORMAL&busy_timeout=5000&foreign_keys=on
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:20}
+      minimum-idle: ${DB_POOL_MIN_IDLE:5}
+      connection-init-sql: PRAGMA busy_timeout=5000;

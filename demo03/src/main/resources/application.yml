@@ -1,16 +1,22 @@
+# demo03 base configuration (shared by all profiles).
+# Active profile is selected via SPRING_PROFILES_ACTIVE (defaults to dev).
 spring:
+  application:
+    name: demo03
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
   datasource:
-    url: jdbc:sqlite:tutorial03.db
-    data: classpath:data.sql
-    initialization-mode: always
     driver-class-name: org.sqlite.JDBC
+    hikari:
+      pool-name: demo03-sqlite-pool
+      connection-timeout: ${DB_CONN_TIMEOUT:30000}
+      idle-timeout: 600000
+      max-lifetime: 1800000
   jpa:
     properties:
       hibernate:
         dialect: org.sqlite.hibernate.dialect.SQLiteDialect
         format_sql: true
-    show-sql: true
     hibernate:
-      ddl-auto: update
       naming:
         physical-strategy: org.hibernate.boot.model.naming.PhysicalNamingStrategyStandardImpl

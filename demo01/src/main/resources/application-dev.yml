@@ -1,0 +1,9 @@
+# demo01 - dev profile (default).
+# Preserves the original tutorial behaviour: bundled, read-only classpath database.
+# No WAL/synchronous PRAGMAs here because a :resource: database is read-only.
+spring:
+  datasource:
+    url: jdbc:sqlite::resource:tutorial.db
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}

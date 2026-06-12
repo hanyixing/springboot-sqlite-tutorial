@@ -1,0 +1,12 @@
+# demo04 - dev profile (default).
+# Preserves the original tutorial behaviour: JPA + MyBatis-Plus over tutorial04.db.
+spring:
+  datasource:
+    url: jdbc:sqlite:${SQLITE_DB_PATH:tutorial04.db}
+    hikari:
+      maximum-pool-size: ${DB_POOL_MAX:5}
+      minimum-idle: ${DB_POOL_MIN_IDLE:1}
+  jpa:
+    show-sql: true
+    hibernate:
+      ddl-auto: update
