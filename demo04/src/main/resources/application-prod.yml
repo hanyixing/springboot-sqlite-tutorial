@@ -1,0 +1,29 @@
+# ============================================================
+# demo04 - Production Profile
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:sqlite:tutorial04.db
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-timeout: 60000
+      idle-timeout: 300000
+      max-lifetime: 900000
+      connection-init-sql: "PRAGMA journal_mode=WAL; PRAGMA busy_timeout=5000; PRAGMA synchronous=NORMAL;"
+  jpa:
+    properties:
+      hibernate:
+        format_sql: false
+    show-sql: false
+    hibernate:
+      ddl-auto: none
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: WARN
+    com.example.demo04: WARN

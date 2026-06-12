@@ -1,0 +1,22 @@
+# ============================================================
+# demo03 - Development Profile
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:sqlite:tutorial03-dev.db
+    initialization-mode: always
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+logging:
+  level:
+    root: INFO
+    com.example.demo03: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework: INFO

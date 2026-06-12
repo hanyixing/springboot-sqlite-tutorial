@@ -1,0 +1,19 @@
+# ============================================================
+# demo01 - Development Profile
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:sqlite:tutorial-dev.db
+
+mybatis-plus:
+  global-config:
+    db-config:
+      id-type: auto
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    root: INFO
+    com.example.demo01: DEBUG
+    org.springframework: INFO

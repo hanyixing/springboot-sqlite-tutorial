@@ -1,0 +1,25 @@
+# ============================================================
+# demo04 - Development Profile
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:sqlite:tutorial04-dev.db
+  jpa:
+    properties:
+      hibernate:
+        format_sql: true
+    show-sql: true
+    hibernate:
+      ddl-auto: update
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+logging:
+  level:
+    root: INFO
+    com.example.demo04: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE
+    org.springframework: INFO

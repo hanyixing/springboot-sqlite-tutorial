@@ -1,0 +1,25 @@
+# ============================================================
+# demo03 - Test Profile
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:sqlite::memory:
+    initialization-mode: always
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-timeout: 5000
+      idle-timeout: 60000
+      max-lifetime: 120000
+  jpa:
+    properties:
+      hibernate:
+        format_sql: false
+    show-sql: false
+    hibernate:
+      ddl-auto: create-drop
+
+logging:
+  level:
+    root: WARN
+    com.example.demo03: INFO

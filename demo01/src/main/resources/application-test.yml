@@ -1,0 +1,21 @@
+# ============================================================
+# demo01 - Test Profile
+# ============================================================
+spring:
+  datasource:
+    url: jdbc:sqlite::memory:
+    hikari:
+      maximum-pool-size: 1
+      minimum-idle: 1
+      connection-timeout: 5000
+      idle-timeout: 60000
+      max-lifetime: 120000
+
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+
+logging:
+  level:
+    root: WARN
+    com.example.demo01: INFO
